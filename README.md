@@ -30,7 +30,7 @@ nuevo), también se revisa.
 
 La skill verifica que estén y, si faltan, te pide OK y las instala ella (solo desde esos repositorios); vos reiniciás Claude Code y
 configurás tus credenciales. Además necesita Node.js 18 o superior y Chrome o Edge
-(para generar el PDF), y un navegador con tu sesión del campus (el integrado de Claude o Claude in Chrome).
+(para generar el PDF), y tu sesión del campus iniciada en el **navegador integrado de Claude Desktop** (siempre es el que usa; Claude in Chrome solo si lo pedís).
 
 ## Instalación
 

@@ -62,6 +62,6 @@ const jdkVar = process.env.JAVA_HOME;
 if (jdkVar && existsSync(join(jdkVar, 'bin'))) ok(`JAVA_HOME: ${jdkVar} (permite compilar el código de ejemplo si la materia es de Java)`);
 else warn('Sin JDK detectado: el código de ejemplo se revisará a mano y se declarará "no compilado" (solo aplica si la materia usa Java)');
 
-console.log('\nNavegador con la sesión del tutor: verificalo en la conversación (navegador integrado de Claude o Claude in Chrome).');
+console.log('\nNavegador con la sesión del tutor: verificalo en la conversación (en Claude Desktop, el navegador integrado de Claude; Claude in Chrome solo si el tutor lo pide).');
 if (obligatorios) { console.log(`\nResultado: faltan ${obligatorios} requisito(s) obligatorio(s).`); process.exit(1); }
 console.log('\nResultado: listo (revisá los avisos de las skills dependientes).');

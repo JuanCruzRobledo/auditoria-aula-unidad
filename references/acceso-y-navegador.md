@@ -1,12 +1,25 @@
 # Acceso al aula y uso del navegador
 
+## Regla de oro: en Claude Desktop, siempre el navegador integrado
+**Cualquier entrada al aula (leer secciones, configuración, archivos, probar la vista de alumno) se hace con el navegador integrado
+de Claude** (el panel del navegador dentro de la app; herramientas `mcp__Claude_Browser__*`), no con Chrome, ni Edge, ni otro.
+
+Cómo detectarlo: si en tus herramientas, cargadas o diferidas (`ToolSearch`), hay `mcp__Claude_Browser__*`, estás en Claude Desktop con
+navegador integrado: usalo siempre. Cargá sus herramientas con `ToolSearch` en una sola búsqueda.
+- Si el panel está oculto (`tabs_context` lo dice), mostralo (`mcp__ccd_view__show_pane` con pane "preview") para que el tutor
+  inicie sesión ahí y vea lo que pasa.
+- La sesión que importa es la **de ese navegador**. Si el tutor ya inició sesión en su Chrome, no sirve: tiene que hacerlo en el panel.
+- **Claude in Chrome** (`mcp__claude-in-chrome__*`) solo si el tutor lo pide por nombre o no hay navegador integrado (por ejemplo,
+  Claude Code en terminal). Si el tutor pide uno y no está disponible, decilo y preguntá antes de usar el otro.
+- Los subagentes heredan esta regla: está escrita en `prompt-comun.md`.
+
 ## Orden de preferencia
-1. **API de `tup-campus-navigator`** (si está instalada, configurada y el campus es el de la TUP): `aulas`, `mis_datos`,
-   `listar_tareas`, `listar_foros`, `auditar_aula`. Es rápida y verificable, pero **no ve** el contenido de los PDF, los videos ni
-   las preguntas de los cuestionarios.
-2. **Navegador integrado de Claude** (`mcp__Claude_Browser__*`) con la sesión que inicia el tutor. Es la vía principal para leer
-   el HTML de las secciones, la configuración de actividades y los archivos.
-3. **Claude in Chrome**, solo si el tutor lo pide o el integrado no puede.
+1. **Navegador integrado de Claude** (`mcp__Claude_Browser__*`) con la sesión que inicia el tutor en el panel. Es la vía
+   principal y obligatoria para leer el HTML de las secciones, la configuración de actividades, los archivos y las preguntas.
+2. **API de `tup-campus-navigator`** como **atajo opcional** (si está instalada, configurada y el campus es el de la TUP):
+   `aulas`, `mis_datos`, `listar_tareas`, `listar_foros`, `auditar_aula`. Es rápida, pero **no ve** el contenido de los PDF, los
+   videos ni las preguntas de los cuestionarios, y no es requisito para auditar.
+3. **Claude in Chrome**, solo en los casos de arriba.
 
 Si la API devuelve "No pude emitir el token mobile" o "Acceso inválido", las credenciales guardadas están vencidas: no es un
 bloqueo, seguí por navegador y avisale al tutor que puede rehacerlas con `configurar`.

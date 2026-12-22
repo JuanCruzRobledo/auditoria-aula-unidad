@@ -55,11 +55,13 @@ Si el campus no es el de la TUP, `tup-campus-navigator` no aplica y toda la lect
    "2 y 5", o "toda el aula"), carpeta de salida y nombre de quien firma como revisor. Con varias unidades, hacé **una auditoría
    completa por unidad** (inventario, subagentes e informe PDF propios), una después de otra, y la línea base se reutiliza.
    Con "toda el aula", la Fase 1 lista las unidades y el tutor confirma el orden.
-3. Verificá dependencias (arriba) y herramientas: un navegador con sesión del tutor (el integrado de Claude o Claude in Chrome),
+3. Verificá dependencias (arriba) y herramientas: el navegador integrado de Claude con la sesión del tutor,
    el comando `node` (para los scripts) y Chrome o Edge (para el PDF). Corré `node scripts/preflight.mjs`.
-4. **Acceso al aula.** Probá primero la API de `tup-campus-navigator` (`aulas`, `mis_datos`); si el token falla o el campus no es
-   TUP, usá el navegador. Si la sesión no está iniciada, abrí el login y **pedile al tutor que inicie sesión él**. Detalle y
-   trucos en `references/acceso-y-navegador.md`.
+4. **Acceso al aula.** Si estás en Claude Desktop (hay herramientas `mcp__Claude_Browser__*`), **entrá siempre con el navegador
+   integrado de Claude**: mostrá el panel, abrí el aula y, si aparece el login, **pedile al tutor que inicie sesión él** en ese
+   panel. La API de `tup-campus-navigator` (`aulas`, `mis_datos`, `auditar_aula`) es un atajo opcional para el mapa de unidades;
+   no la necesitás para entrar ni para auditar. Claude in Chrome solo si el tutor lo pide. Detalle en
+   `references/acceso-y-navegador.md`.
 
 ### Fase 1: descubrir la unidad (solo lectura) → esperá el OK
 Corré en el navegador `scripts/inventario_curso.js` (instrucciones en `references/descubrimiento.md`). Devuelve el árbol de

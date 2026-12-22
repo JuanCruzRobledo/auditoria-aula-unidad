@@ -20,8 +20,8 @@ inconsistencias de nombres y numeración, restricciones de acceso raras, fechas 
 mejora.
 
 ## Acceso
-Usá el navegador (el integrado de Claude, herramientas `mcp__Claude_Browser__*`; cargalas con ToolSearch si hace falta). Ya tiene
-la sesión del tutor iniciada. **Otros subagentes usan el mismo navegador en paralelo**: creá tu **propia pestaña** con
+Usá **siempre el navegador integrado de Claude** (herramientas `mcp__Claude_Browser__*`; cargalas con ToolSearch si hace falta),
+no Chrome ni otro navegador, salvo que la coordinación te indique otra cosa. Ya tiene la sesión del tutor iniciada. **Otros subagentes usan el mismo navegador en paralelo**: creá tu **propia pestaña** con
 `tabs_create`, pasá siempre tu `tabId` y no toques las pestañas de otros. No uses la API del campus salvo que la coordinación te
 lo indique. Para leer páginas en bloque usá `javascript_tool` con `fetch()` del mismo origen y `DOMParser`; hacelo **de a una
 página por vez y con pausas**, con un tiempo máximo (`AbortController`, 30 s): el campus se vuelve lento con varios agentes y
