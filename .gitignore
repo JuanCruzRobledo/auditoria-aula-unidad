@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+*.pdf
+salidas/
+hallazgos/
+material/
+anexos_informes_por_pestana/
+informe.html
+*.log
+.DS_Store
+Thumbs.db

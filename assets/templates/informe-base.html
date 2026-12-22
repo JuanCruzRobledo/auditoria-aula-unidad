@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe de auditoría – {{MATERIA}} – {{UNIDAD}}</title>
+<!--
+  Plantilla del informe formal. Reemplazá los {{MARCADORES}} y duplicá los bloques de ejemplo (.hall, filas de tabla).
+  Se convierte a PDF con:  node scripts/generar_pdf.mjs informe.html Informe_Auditoria_<aula>_<unidad>.pdf
+  Clases: .sev A|M|B|J (severidad), .hall (un hallazgo), .box / .box.warn / .box.ok (recuadros), .pb (salto de página), .small.
+-->
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.2pt; line-height: 1.42; color: #1d2433; }
+h1 { font-size: 22pt; margin: 0 0 4pt; color: #12305c; }
+h2 { font-size: 15pt; color: #12305c; border-bottom: 2px solid #12305c; padding-bottom: 3pt; margin: 22pt 0 8pt; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #1f4d8f; margin: 14pt 0 5pt; page-break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 10pt 0 3pt; color: #333; page-break-after: avoid; }
+p { margin: 4pt 0 6pt; }
+ul, ol { margin: 3pt 0 7pt 18pt; padding: 0; }
+li { margin: 1.5pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #12305c; color: #fff; text-align: left; padding: 4pt 5pt; }
+td { border: 1px solid #c8cfdb; padding: 3.5pt 5pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f5f7fb; }
+code { font-family: Consolas, monospace; font-size: 9pt; background: #eef1f6; padding: 0 2pt; }
+.portada { height: 245mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+.portada .sub { font-size: 14pt; color: #444; margin-bottom: 26pt; }
+.portada table td { font-size: 10.5pt; }
+.pb { page-break-before: always; }
+.box { border-left: 4px solid #1f4d8f; background: #eef3fb; padding: 6pt 10pt; margin: 8pt 0; }
+.warn { border-left-color: #b45309; background: #fff7ed; }
+.ok { border-left-color: #15803d; background: #effaf2; }
+.sev { display: inline-block; padding: 0 5pt; border-radius: 3pt; font-weight: 700; font-size: 8.5pt; color: #fff; }
+.A { background: #b91c1c; } .M { background: #c2740c; } .B { background: #4b7bb5; } .J { background: #3f8f5a; }
+.small { font-size: 8.5pt; color: #555; }
+.hall { border: 1px solid #c8cfdb; border-radius: 4pt; padding: 6pt 9pt; margin: 8pt 0; page-break-inside: avoid; }
+.hall h4 { margin: 0 0 3pt; }
+.hall p { margin: 2pt 0; }
+.lbl { font-weight: 700; color: #12305c; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PORTADA ===================== -->
+<div class="portada">
+  <div class="small">{{INSTITUCION}}</div>
+  <h1>Informe formal de auditoría de contenidos</h1>
+  <div class="sub">Aula virtual <b>{{MATERIA_Y_CURSADA}}</b> (curso id {{CURSO_ID}})<br>{{UNIDAD_NUMERO}}: <b>{{UNIDAD_NOMBRE}}</b></div>
+  <table>
+    <tr><td><b>Materia / cursada</b></td><td>{{MATERIA_Y_CURSADA}}</td></tr>
+    <tr><td><b>Unidad auditada</b></td><td>{{DETALLE_DE_LA_UNIDAD: pestañas y secciones auditadas; unidades usadas como línea base}}</td></tr>
+    <tr><td><b>URL</b></td><td>{{URL_AULA}}</td></tr>
+    <tr><td><b>Fecha de la auditoría</b></td><td>{{FECHA}}</td></tr>
+    <tr><td><b>Revisor</b></td><td>{{REVISOR_O_EN_BLANCO}}</td></tr>
+    <tr><td><b>Modalidad</b></td><td>Solo lectura. No se modificó nada en el aula, no se iniciaron intentos de cuestionario, no se completó la encuesta ni se publicó en foros.</td></tr>
+    <tr><td><b>Método</b></td><td>{{N}} revisiones en paralelo (una por pestaña más una de línea base) con el navegador y la sesión del tutor; lectura del HTML del aula, de la configuración de cuestionarios y tareas, de los documentos, presentaciones y archivos de código, y de los metadatos de videos y enlaces. Consolidación y cruce de hallazgos por la coordinación.</td></tr>
+    <tr><td><b>Elaborado con</b></td><td>Claude, a pedido del tutor. Es un <b>borrador basado en evidencia</b>: la calidad pedagógica final y las decisiones las toma el equipo docente.</td></tr>
+  </table>
+  <p class="small">Los informes detallados de cada pestaña (con inventario completo, citas textuales y URL) acompañan este documento en la carpeta <code>anexos_informes_por_pestana</code>.</p>
+</div>
+
+<!-- ===================== 1. RESUMEN EJECUTIVO ===================== -->
+<h2>1. Resumen ejecutivo</h2>
+<p>{{DOS_O_TRES_FRASES: estado general de la unidad y si está lista para recibir alumnos}}</p>
+<div class="box warn"><b>Lectura rápida.</b> Se relevaron {{BRUTOS}} hallazgos en las revisiones; al consolidar los repetidos quedan <b>{{CONSOLIDADOS}} problemas consolidados</b> ({{ALTA}} de severidad alta, {{MEDIA}} media, {{BAJA}} baja). Los más urgentes son: {{LOS_CINCO_MAS_URGENTES}}.</div>
+
+<h3>1.1 Los diez hallazgos que conviene resolver primero</h3>
+<table>
+<tr><th>#</th><th>Problema consolidado</th><th>Sev.</th><th>Ref.</th></tr>
+<tr><td>1</td><td>{{PROBLEMA}}</td><td><span class="sev A">Alta</span></td><td>H-01</td></tr>
+</table>
+
+<h3>1.2 Qué está bien</h3>
+<ul>
+<li>{{LO_QUE_FUNCIONA}}</li>
+</ul>
+
+<!-- ===================== 2. ALCANCE ===================== -->
+<h2>2. Alcance, método y limitaciones</h2>
+<h3>2.1 Alcance</h3>
+<p>{{ALCANCE}} El informe describe hechos y su impacto en el alumno; <b>no evalúa a personas</b>.</p>
+<h3>2.2 Qué se hizo</h3>
+<ul><li>{{REVISIONES_REALIZADAS}}</li></ul>
+<h3>2.3 Lo que no se pudo verificar</h3>
+<div class="box warn"><ul style="margin:0 0 0 14pt">
+<li><b>Contenido de los videos</b> (si no hubo transcripción). {{DETALLE}}</li>
+<li><b>Vista del alumno</b> (si no se probó). La revisión se hizo con rol docente.</li>
+<li><b>Compilación del código</b> (si no hubo entorno).</li>
+<li><b>Recursos que piden cuenta</b> (NotebookLM, Drive, Colab, etc.).</li>
+<li>{{OTROS}}</li>
+</ul></div>
+<h3>2.4 Contradicciones resueltas y recursos nuevos descubiertos</h3>
+<p>{{CONTRADICCIONES_ENTRE_INFORMES_Y_COMO_SE_RESOLVIERON; PESTAÑAS_O_RECURSOS_NO_PREVISTOS_Y_COMO_SE_REVISARON}}</p>
+
+<!-- ===================== 3. INVENTARIO ===================== -->
+<h2 class="pb">3. Inventario de la unidad</h2>
+<table>
+<tr><th>Sección</th><th>Pestaña</th><th>Contenido relevado</th><th>Acceso</th></tr>
+<tr><td>{{N}}</td><td>{{NOMBRE}}</td><td>{{CONTENIDO}}</td><td>{{RESTRICCION}}</td></tr>
+</table>
+<h4>Videos de la unidad</h4>
+<table>
+<tr><th>Actividad</th><th>Videos</th><th>Duración real</th><th>Declarada</th></tr>
+<tr><td>{{ACTIVIDAD}}</td><td>{{TITULOS}}</td><td>{{MM:SS}}</td><td>{{MIN}}</td></tr>
+</table>
+
+<!-- ===================== 4. HALLAZGOS ===================== -->
+<h2 class="pb">4. Hallazgos consolidados</h2>
+<p>Cada problema reúne los hallazgos equivalentes de varias pestañas. Severidad: <span class="sev A">Alta</span> afecta el acceso, la corrección técnica o el aprendizaje; <span class="sev M">Media</span> degrada la calidad o la coherencia; <span class="sev B">Baja</span> es forma o detalle; <span class="sev J">Mejora</span> es una oportunidad.</p>
+
+<h3>4.1 Acceso, configuración y secuencia</h3>
+<div class="hall"><h4>H-01 · {{TITULO}} <span class="sev A">Alta</span></h4>
+<p><span class="lbl">Evidencia.</span> {{CITA_URL_CMID}}</p>
+<p><span class="lbl">Impacto.</span> {{QUE_LE_PASA_AL_ALUMNO}}</p>
+<p><span class="lbl">Propuesta.</span> {{QUE_CAMBIAR}}</p>
+<p class="small">Orígenes: {{IDS_DE_ORIGEN}}.</p></div>
+
+<h3>4.2 Hilo conductor y contenido técnico</h3>
+<h3>4.3 Cuestionarios y evaluación</h3>
+<h3>4.4 Material de apoyo y guías</h3>
+<h3>4.5 Navegación, nombres y consistencia</h3>
+
+<!-- ===================== 5. RECUENTO ===================== -->
+<h2 class="pb">5. Recuento de hallazgos por pestaña</h2>
+<table>
+<tr><th>Revisión</th><th>Alta</th><th>Media</th><th>Baja</th><th>Mejora / info</th><th>Total</th></tr>
+<tr><td>{{PESTAÑA}}</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><b>Total</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td></tr>
+</table>
+<p class="small">Recuento hecho sobre los identificadores de cada informe (<code>node scripts/contar_hallazgos.mjs</code>).</p>
+
+<!-- ===================== 6. HILO CONDUCTOR ===================== -->
+<h2>6. Hilo conductor: análisis y propuesta</h2>
+<h3>6.1 Mapa de conceptos</h3>
+<table><tr><th>Concepto</th><th>U1</th><th>U2</th><th>U3</th><th>…</th></tr></table>
+<h3>6.2 Decisión que debe tomar la cátedra</h3>
+<table><tr><th>Opción</th><th>Qué implica</th><th>Ventajas</th><th>Costos</th></tr></table>
+<p class="small">La recomendación es un criterio de quien audita, no un hecho verificado en el aula. La decisión es de la cátedra.</p>
+<h3>6.3 Estructura propuesta</h3>
+
+<!-- ===================== 7. PROPUESTAS ===================== -->
+<h2 class="pb">7. Propuestas de mejora y corrección por tipo de material</h2>
+<h3>7.1 PDF de apuntes, complementos y presentaciones</h3>
+<h3>7.2 Videos</h3>
+<h3>7.3 Código y repositorios</h3>
+<h3>7.4 Cuestionarios</h3>
+
+<!-- ===================== 8. PLAN ===================== -->
+<h2>8. Plan de acción priorizado</h2>
+<table>
+<tr><th>Plazo</th><th>Acción</th><th>Responsable sugerido</th><th>Ref.</th></tr>
+<tr><td>Antes de abrir el aula (bloqueantes)</td><td>{{ACCION}}</td><td>{{QUIEN}}</td><td>H-01</td></tr>
+<tr><td>Primera cursada</td><td>{{ACCION}}</td><td>{{QUIEN}}</td><td>H-NN</td></tr>
+<tr><td>Mejora continua</td><td>{{ACCION}}</td><td>{{QUIEN}}</td><td>H-NN</td></tr>
+</table>
+<h3>8.1 Para confirmar con el equipo o con alumnos</h3>
+<ul><li>Ver el aula con una cuenta de alumno de prueba.</li><li>Ver los videos con el checklist del informe.</li></ul>
+
+<!-- ===================== 9. ANEXOS ===================== -->
+<h2>9. Anexos</h2>
+<p>Carpeta <code>anexos_informes_por_pestana/</code>: {{LISTA_DE_INFORMES_Y_CANTIDAD_DE_HALLAZGOS}}.</p>
+<p class="small">Borrador de auditoría basado en evidencia relevada el {{FECHA}}. No sustituye la revisión manual del equipo docente: ningún archivo o configuración debe darse por corregido hasta que una persona lo verifique en el aula.</p>
+
+</body>
+</html>
